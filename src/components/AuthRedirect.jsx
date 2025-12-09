@@ -7,7 +7,8 @@ const AuthRedirect = () => {
 
   const isLoginPage =
     location.pathname.startsWith("/login/inventory") ||
-    location.pathname.startsWith("/login/pos");
+    location.pathname.startsWith("/login/pos") ||
+    location.pathname.startsWith("/restar/login");
 
   // Only redirect if user is authenticated AND currently visiting a login page
   if (isAuthenticated && isLoginPage) {

@@ -14,12 +14,11 @@ import Settings from "./pages/Settings";
 
 import ContentWrapper from "./components/ContentWrapper";
 import NotFound from "./NotFound";
-import InventoryLogin from "./pages/Auth/InventoryLogin";
-import POSLogin from "./pages/Auth/POSLogin";
 import PageHead from "./components/PageHead";
 import AuthRedirect from "./components/AuthRedirect";
 import ProtectedRoute from "./components/ProtectedRoute";
 import UserProfile from "./pages/Users/UserProfile";
+import SystemLogin from "./pages/Auth/SystemLogin";
 
 function App() {
   const [darkTheme, setDarkTheme] = useState(true);
@@ -28,7 +27,7 @@ function App() {
   const [isMobile, setIsMobile] = useState(false);
   // const location = useLocation();
   // const isLoginPage = location.pathname.includes("/login");
-  const { loading } = useAuth();
+  const { loading, isAuthenticated } = useAuth();
 
   const {
     token: { colorBgBase, colorBgContainer, colorPrimary, colorTextBase },
@@ -128,15 +127,9 @@ function App() {
         {/* PUBLIC ROUTES */}
         <Route element={<AuthRedirect />}>
           <Route
-            path="/login/inventory"
+            path="/restar/login"
             element={
-              <InventoryLogin toggleTheme={toggleTheme} darkTheme={darkTheme} />
-            }
-          />
-          <Route
-            path="/login/pos"
-            element={
-              <POSLogin toggleTheme={toggleTheme} darkTheme={darkTheme} />
+              <SystemLogin toggleTheme={toggleTheme} darkTheme={darkTheme} />
             }
           />
         </Route>
@@ -205,7 +198,9 @@ function App() {
           
           <Route path="users/profile" element={<UserProfile />} />
           <Route path="not-found" element={<NotFound />} />
-          <Route path="*" element={<Navigate to="/not-found" replace />} />
+          <Route path="*" element={
+            isAuthenticated ? <Navigate to="/not-found" replace /> : <Navigate to="/restar/login" replace />
+          } />
         </Route>
       </Routes>
     </ConfigProvider>

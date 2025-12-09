@@ -9,7 +9,7 @@ export default function ProtectedRoute({ required }) {
 
   // Not logged in → redirect to login
   if (!isAuthenticated) {
-    return <Navigate to="/login/pos" state={{ from: location }} replace />;
+    return <Navigate to="/restar/login" state={{ from: location }} replace />;
   }
 
   // If this route requires a permission

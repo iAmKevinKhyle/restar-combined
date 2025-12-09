@@ -13,7 +13,7 @@ const AvatarPanel = ({ name, role }) => {
 
   const handleLogout = () => {
     logout()
-    navigate("/login/pos");
+    navigate("/restar/login");
   };
 
   return (
