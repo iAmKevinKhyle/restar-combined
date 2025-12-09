@@ -5,6 +5,8 @@ import {
   FileDoneOutlined,
   UsergroupAddOutlined,
   SettingOutlined,
+  TruckOutlined,
+  ProductOutlined,
 } from "@ant-design/icons";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -13,6 +15,26 @@ import { rolePermissions } from "../config/roleConfig";
 const rawItems = [
   { label: "Dashboard", key: "/dashboard", icon: <BarChartOutlined /> },
   { label: "Checkout", key: "/checkout", icon: <ShoppingCartOutlined /> },
+  {
+    label: "Products",
+    icon: <ProductOutlined />,
+    children: [
+      { label: "Product List", key: "/products" },
+      { label: "Add New Product", key: "/products/add" },
+    ],
+  },
+  {
+    label: "Stocks",
+    icon: <TruckOutlined />,
+    children: [
+      { label: "Inventory", key: "/stocks/inventory" },
+      { label: "Add Stocks", key: "/stocks/add" },
+      { label: "Stocks Initial", key: "/stocks/initial" },
+      { label: "Stocks In-Transit", key: "/stocks/in-transit" },
+      { label: "Stocks Delivered", key: "/stocks/delivered" },
+      { label: "Stocks Cancelled", key: "/stocks/cancelled" },
+    ],
+  },
   {
     label: "Receipt",
     key: "/receipt",

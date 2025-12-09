@@ -19,6 +19,8 @@ import AuthRedirect from "./components/AuthRedirect";
 import ProtectedRoute from "./components/ProtectedRoute";
 import UserProfile from "./pages/Users/UserProfile";
 import SystemLogin from "./pages/Auth/SystemLogin";
+import Products from "./pages/Products";
+import Stocks from "./pages/Stocks";
 
 function App() {
   const [darkTheme, setDarkTheme] = useState(true);
@@ -184,6 +186,14 @@ function App() {
 
           <Route element={<ProtectedRoute required="receipt" />}>
             <Route path="receipt/*" element={<Receipt />} />
+          </Route>
+
+          <Route element={<ProtectedRoute required="products" />}>
+            <Route path="products/*" element={<Products />} />
+          </Route>
+
+          <Route element={<ProtectedRoute required="stocks" />}>
+            <Route path="stocks/*" element={<Stocks />} />
           </Route>
 
           {/* Users */}
