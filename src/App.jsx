@@ -68,7 +68,7 @@ function App() {
         <Spin
           fullscreen
           size="large"
-          tip="Loading application..."
+          tip="Restar System reloading..."
         />
       </div>
     );
