@@ -31,7 +31,7 @@ const UserAdd = () => {
       }
 
       message.success(res.message || "User added successfully");
-      navigate("/users");
+      navigate("/users/list");
     } catch (error) {
       message.error("Failed to add user: " + error);
     }

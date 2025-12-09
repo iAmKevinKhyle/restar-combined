@@ -1,5 +1,5 @@
 import { theme } from "antd";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import ProductTable from "./ProductTable";
 import ProductAddForm from "./ProductAddForm";
 import ProductEditForm from "./ProductEditForm";
@@ -18,7 +18,8 @@ const Products = () => {
     >
       {/* todo: add cost and selling price update */}
       <Routes>
-        <Route index element={<ProductTable />} />
+        <Route index element={<Navigate to="list" replace />} />
+        <Route path="list" element={<ProductTable />} />
         <Route path="add" element={<ProductAddForm />} />
         <Route path=":id/view" element={<ProductViewPage />} />
         <Route path=":id/edit" element={<ProductEditForm />} />

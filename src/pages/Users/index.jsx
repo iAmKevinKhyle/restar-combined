@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import UsersTable from "./UsersTable";
 import NotFound from "../../NotFound";
 import { theme } from "antd";
@@ -17,7 +17,8 @@ const Users = () => {
       style={{ backgroundColor: colorBgBase }}
     >
       <Routes>
-        <Route index element={<UsersTable />} />
+        <Route index element={<Navigate to="list" replace />} />
+        <Route path="list" element={<UsersTable />} />
         <Route path="add" element={<UserAdd />} />
         <Route path=":id/view" element={<UserView />} />
         <Route path=":id/edit" element={<UserEdit />} />

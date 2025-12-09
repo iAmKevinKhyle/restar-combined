@@ -37,7 +37,7 @@ const ProductAddForm = () => {
       // }
 
       message.success(res.message || "Product added successfully");
-      navigate("/products");
+      navigate("/products/list");
     } catch (error) {
       message.error("Failed to add product: " + error);
     }
