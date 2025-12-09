@@ -1,4 +1,4 @@
-# Project Title: RESTAR-POS SYSTEM
+# Project Title: RESTAR SYSTEM
 
 This is the frontend repository for our application, built using React and powered by Node.js. This guide will walk you through setting up, installing dependencies, and running the project locally.
 
@@ -37,11 +37,11 @@ cd ~/Projects/
 ```
 ### 2. Clone the repository using HTTPS or SSH
 ```
-git clone https://github.com/iAmKevinKhyle/restar-pos.git
+git clone https://github.com/iAmKevinKhyle/restar-combined.git
 ```
 ### 3. Enter the project directory
 ```
-cd restar-pos
+cd restar-combined
 ```
 
 ### 2.2. Install Dependencies
