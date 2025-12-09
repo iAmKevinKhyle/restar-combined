@@ -16,9 +16,9 @@ const CardHeader = ({
   return (
     <div className={className}>
       <h2>{title}</h2>
-      {["admin"].includes(user.role) &&
+      {["admin"].includes(user.role.toLowerCase()) &&
         buttonText &&
-        onButtonClick(
+        onButtonClick && (
           <>
             <Button size="small" onClick={() => setOpenReport(true)}>
               {buttonText}
