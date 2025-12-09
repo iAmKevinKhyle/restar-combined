@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Button, Popconfirm } from "antd";
 import GenerateSalesReportModal from "./GenerateSalesReportModal";
+import { useAuth } from "../../context/AuthContext";
 
 const CardHeader = ({
   title,
@@ -10,20 +11,25 @@ const CardHeader = ({
   className = "flex justify-between items-center mb-2",
 }) => {
   const [openReport, setOpenReport] = useState(false);
+  const { user } = useAuth();
 
   return (
     <div className={className}>
       <h2>{title}</h2>
-      {buttonText && onButtonClick && (
-        <Button size="small" onClick={() => setOpenReport(true)}>
-          {buttonText}
-        </Button>
-      )}
+      {["admin"].includes(user.role) &&
+        buttonText &&
+        onButtonClick(
+          <>
+            <Button size="small" onClick={() => setOpenReport(true)}>
+              {buttonText}
+            </Button>
 
-      <GenerateSalesReportModal
-        open={openReport}
-        onClose={() => setOpenReport(false)}
-      />
+            <GenerateSalesReportModal
+              open={openReport}
+              onClose={() => setOpenReport(false)}
+            />
+          </>
+        )}
     </div>
   );
 };
