@@ -12,9 +12,10 @@ import {
 import { PlusOutlined } from "@ant-design/icons";
 import PageHeader from "../../components/PageHeader";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { addNewProduct } from "../../api/productHandler";
 import ProductSelect from "../../components/ProductSelect";
+import useBarcodeScannerFocusInput from "../../hooks/useBarcodeScannerFocusInput";
 
 const { Option } = Select;
 
@@ -23,6 +24,7 @@ const ProductAddForm = () => {
   const [isExpirable, setIsExpirable] = useState(false);
   const { message } = App.useApp();
   const navigate = useNavigate();
+  const barcodeInputRef = useRef(null);
 
   const handleSubmit = async (values) => {
     try {
@@ -40,6 +42,14 @@ const ProductAddForm = () => {
       message.error("Failed to add product: " + error);
     }
   };
+
+  // todo: test if working
+  useBarcodeScannerFocusInput({
+    targetRef: barcodeInputRef,
+    onScan: (barcode) => {
+      form.setFieldsValue({ barcode: barcode });
+    },
+  });
 
   return (
     <>
@@ -72,7 +82,7 @@ const ProductAddForm = () => {
               name="barcode"
               rules={[{ required: true, message: "Please enter barcode" }]}
             >
-              <Input placeholder="Enter Barcode" />
+              <Input ref={barcodeInputRef} placeholder="Enter Barcode" />
             </Form.Item>
 
             <Form.Item
