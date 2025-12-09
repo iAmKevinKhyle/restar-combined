@@ -1,12 +1,12 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import PageHeader from "../../components/PageHeader";
 import { getAllSales } from "../../api/salesHandler";
-import ReceiptTable from "./ReceiptTable";
-import ReceiptFilterBar from "./ReceiptFilterBar";
+import SalesTable from "./SalesTable";
+import SalesFilterBar from "./SalesFilterBar";
 
-const ReceiptList = () => {
-  const navigate = useNavigate();
+const SalesList = () => {
+  // const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // State to hold the complete, unfiltered dataset
@@ -45,7 +45,7 @@ const ReceiptList = () => {
         current: 1, // Reset to page 1
       }));
     } catch (err) {
-      console.error("Error fetching Receipts:", err);
+      console.error("Error fetching Saless:", err);
     } finally {
       setLoading(false);
     }
@@ -97,10 +97,6 @@ const ReceiptList = () => {
     applyLocalFilters();
   };
 
-  const handleTransition = () => {
-    navigate("/receipt/create");
-  };
-
   // handleTableChange only manages pagination state locally
   const handleTableChange = (newPagination) => {
     const updatedPagination = {
@@ -146,16 +142,15 @@ const ReceiptList = () => {
 
   return (
     <>
-      <PageHeader title={"Receipt List"} />
-      <ReceiptFilterBar
+      <PageHeader title={"Sales List"} />
+      <SalesFilterBar
         searchText={searchText}
         setSearchText={setSearchText}
         handleSearch={handleSearch}
-        handleTransition={handleTransition}
         handleReset={handleReset}
       />
 
-      <ReceiptTable
+      <SalesTable
         // Use the paginated slice of the filtered data
         data={paginatedData}
         pagination={pagination}
@@ -169,4 +164,4 @@ const ReceiptList = () => {
   );
 };
 
-export default ReceiptList;
+export default SalesList;

@@ -20,7 +20,7 @@ import { useAuth } from "../../context/AuthContext";
 
 const { Text } = Typography;
 
-const ReceiptView = () => {
+const SalesView = () => {
   const { id } = useParams();
   const { refresh, key } = useRefresh();
   const { data, loading, error } = useFetch(getSales, { id, key });
@@ -29,7 +29,7 @@ const ReceiptView = () => {
   if (loading)
     return (
       <>
-        <PageHeader title={"View Receipt"} showBack />
+        <PageHeader title={"View Sales"} showBack />
         <Skeleton.Node className="min-w-full min-h-[400px]" active />
       </>
     );
@@ -37,17 +37,17 @@ const ReceiptView = () => {
   if (error)
     return (
       <>
-        <PageHeader title={"View Receipt"} showBack />
+        <PageHeader title={"View Sales"} showBack />
         <Empty description={error.message} />
       </>
     );
 
   return (
     <>
-      <PageHeader title={"View Receipt"} showBack />
+      <PageHeader title={"View Sales"} showBack />
 
       <Card
-        title={`Receipt Details: ${data?.data?.invoiceNumber}`}
+        title={`Sales Details: ${data?.data?.invoiceNumber}`}
         className="mx-auto shadow-md"
         extra={
           ["cashier", "admin"].includes(user?.role) && (
@@ -62,7 +62,7 @@ const ReceiptView = () => {
         }
       >
         <Descriptions bordered column={1} size="middle">
-          <Descriptions.Item label="Receipt Number">
+          <Descriptions.Item label="Invoice Number">
             {data?.data?.invoiceNumber}
           </Descriptions.Item>
 
@@ -202,4 +202,4 @@ const ReceiptView = () => {
   );
 };
 
-export default ReceiptView;
+export default SalesView;

@@ -1,10 +1,10 @@
 import { Route, Routes } from "react-router-dom";
 import { theme } from "antd";
 import NotFound from "../../NotFound";
-import ReceiptList from "./ReceiptList";
-import ReceiptView from "./ReceiptView";
+import SalesList from "./SalesList";
+import SalesView from "./SalesView";
 
-const Receipt = () => {
+const Sales = () => {
   const {
     token: { colorBgBase },
   } = theme.useToken();
@@ -15,9 +15,9 @@ const Receipt = () => {
       style={{ backgroundColor: colorBgBase }}
     >
       <Routes>
-        <Route index element={<ReceiptList />} />
+        <Route index element={<SalesList />} />
 
-        <Route path=":id/view" element={<ReceiptView />} />
+        <Route path=":id/view" element={<SalesView />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -25,4 +25,4 @@ const Receipt = () => {
   );
 };
 
-export default Receipt;
+export default Sales;

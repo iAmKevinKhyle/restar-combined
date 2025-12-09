@@ -9,7 +9,7 @@ import CustomDrawer from "./components/Drawer";
 import Dashboard from "./pages/Dashboard/";
 import Users from "./pages/Users/";
 import CheckoutPage from "./pages/Checkout";
-import Receipt from "./pages/Receipt";
+import Sales from "./pages/Sales";
 import Settings from "./pages/Settings";
 
 import ContentWrapper from "./components/ContentWrapper";
@@ -184,8 +184,8 @@ function App() {
             <Route path="checkout" element={<CheckoutPage />} />
           </Route>
 
-          <Route element={<ProtectedRoute required="receipt" />}>
-            <Route path="receipt/*" element={<Receipt />} />
+          <Route element={<ProtectedRoute required="sales" />}>
+            <Route path="sales/*" element={<Sales />} />
           </Route>
 
           <Route element={<ProtectedRoute required="products" />}>

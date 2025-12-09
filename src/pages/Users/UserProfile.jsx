@@ -67,7 +67,7 @@ const UserProfile = () => {
   }
 
   return (
-    <div className="p-6 min-h-full">
+    <div className="p-6 min-h-[90vh]">
       <PageHeader title={"My Profile"} showBack />
       <Card
         title={`Profile Details: ${data?.fullName}`}

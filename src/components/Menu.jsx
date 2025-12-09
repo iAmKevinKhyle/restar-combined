@@ -36,11 +36,11 @@ const rawItems = [
     ],
   },
   {
-    label: "Receipt",
-    key: "/receipt",
+    label: "Sales",
+    key: "/sales",
     icon: <FileDoneOutlined />,
     // children: [
-    //   { label: "Receipt List", key: "/receipt" },
+    //   { label: "Sales List", key: "/sales" },
     // ],
   },
   {

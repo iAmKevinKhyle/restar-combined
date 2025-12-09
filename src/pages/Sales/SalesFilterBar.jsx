@@ -7,11 +7,11 @@ import {
 import ExportButton from "../../components/ExportButton";
 import { getAllSales } from "../../api/salesHandler";
 
-const ReceiptFilterBar = ({
+const SalesFilterBar = ({
   searchText,
   setSearchText,
   handleSearch, // Used for the search button (Input.Search)
-  handleTransition,
+  // handleTransition,
   handleReset, // <-- NEW PROP for clearing search and resetting state
 }) => {
   const onExportAll = async () => {
@@ -37,7 +37,7 @@ const ReceiptFilterBar = ({
         <div className="grid grid-cols-10 md:grid-cols-10 gap-2 w-full">
           {/* Search Input, now spans 1 column on desktop to make room for the new button */}
           <Input.Search
-            placeholder="Search Receipt"
+            placeholder="Search Sales"
             allowClear
             enterButton={<SearchOutlined title="Search" />}
             value={searchText}
@@ -62,13 +62,13 @@ const ReceiptFilterBar = ({
             onClick={handleTransition}
             className="w-full col-span-5 md:col-span-2"
           >
-            Create Receipt
+            Create Sales
           </Button> */}
 
           <ExportButton
             onExportAll={onExportAll}
             onExportFiltered={null}
-            title={"Receipt Export Data Table"} // Adjusted title for clarity
+            title={"Sales Export Data Table"} // Adjusted title for clarity
             className="w-full col-span-5 md:col-span-2"
           />
         </div>
@@ -80,4 +80,4 @@ const ReceiptFilterBar = ({
   );
 };
 
-export default ReceiptFilterBar;
+export default SalesFilterBar;

@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 // import ReceiptPrintButton from "./ReceiptPrintButton";
 import dayjs from "dayjs";
 
-const ReceiptTable = ({
+const SalesTable = ({
   data,
   pagination,
   loading,
@@ -17,7 +17,7 @@ const ReceiptTable = ({
   const navigate = useNavigate();
   const columns = [
     {
-      title: "Receipt No.",
+      title: "Invoice No.",
       dataIndex: "invoiceNumber",
       key: "invoiceNumber",
       render: (text) => <strong>{text}</strong>,
@@ -82,13 +82,13 @@ const ReceiptTable = ({
           <Button
             icon={<EyeOutlined />}
             size="small"
-            onClick={() => navigate(`/receipt/${record._id}/view`)}
+            onClick={() => navigate(`/sales/${record._id}/view`)}
             type="dashed"
           >
             View
           </Button>
 
-          {/* <ReceiptPrintButton
+          {/* <SalesPrintButton
             id={record._id}
             title="Print"
             variant="outlined "
@@ -126,4 +126,4 @@ const ReceiptTable = ({
   );
 };
 
-export default ReceiptTable;
+export default SalesTable;

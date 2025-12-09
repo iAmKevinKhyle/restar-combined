@@ -52,16 +52,24 @@ const ReceiptPrintButton = ({ id, title, color, variant, icon, size }) => {
     doc.text(`Cashier: ${invoice.createdBy.fullName}`, margin, 81);
 
     // --- ITEMS TABLE ---
-    const tableColumn = ["Product", "Qty", "Unit Price", "Line Total"];
+    const tableColumn = [
+      "Product",
+      "Qty",
+      "Unit Price",
+      "Line Total",
+      "Status",
+    ];
 
     const tableRows = invoice.items.map((item) => {
       const unit = Number(item.priceAtSale.$numberDecimal);
       const qty = Number(item.quantitySold);
+
       return [
         item.productName,
         qty,
         `${currencySymbol} ${unit.toFixed(2)}`,
         `${currencySymbol} ${(qty * unit).toFixed(2)}`,
+        item.status || "OK", // default if no status field
       ];
     });
 
@@ -69,13 +77,33 @@ const ReceiptPrintButton = ({ id, title, color, variant, icon, size }) => {
       head: [tableColumn],
       body: tableRows,
       startY: 95,
-      styles: { fontSize: 11, cellPadding: 2, overflow: "linebreak" },
-      headStyles: { fillColor: [22, 160, 133], textColor: [255, 255, 255] },
+      styles: {
+        fontSize: 11,
+        cellPadding: 2,
+        overflow: "linebreak",
+      },
+      headStyles: {
+        fillColor: [22, 160, 133],
+        textColor: [255, 255, 255],
+      },
       columnStyles: {
-        0: { cellWidth: "auto" }, // Product Name column will take remaining space
+        0: { cellWidth: "auto" }, // Product name expands
         1: { cellWidth: 15, halign: "left" },
         2: { cellWidth: 25, halign: "left" },
         3: { cellWidth: 40, halign: "left" },
+        4: { cellWidth: 25, halign: "left" }, // Status column
+      },
+
+      // ⭐ Highlight returned items in red
+      didParseCell: function (data) {
+        if (data.section === "body") {
+          const rowStatus = data.row.raw[4]; // status column index
+
+          if (String(rowStatus).toLowerCase() === "returned") {
+            data.cell.styles.fillColor = [255, 77, 77]; // red background
+            data.cell.styles.textColor = [255, 255, 255]; // white text
+          }
+        }
       },
     });
 
@@ -96,13 +124,13 @@ const ReceiptPrintButton = ({ id, title, color, variant, icon, size }) => {
       totalLeft,
       finalY
     );
-    finalY+=8
+    finalY += 8;
     doc.text(
       `Amount Paid: ${currencySymbol} ${amountPaid.toFixed(2)}`,
       totalLeft,
       finalY
     );
-    finalY+=8
+    finalY += 8;
     doc.text(
       `Change: ${currencySymbol} ${changeDue.toFixed(2)}`,
       totalLeft,
