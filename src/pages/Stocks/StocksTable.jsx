@@ -2,6 +2,7 @@ import { Table, Button, Space, Tag } from "antd";
 import { EditOutlined, EyeOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
+import { usePermission } from "./../../hooks/usePermission";
 
 const StocksTable = ({
   data,
@@ -14,6 +15,9 @@ const StocksTable = ({
   fetchData,
 }) => {
   const navigate = useNavigate();
+  const { check } = usePermission();
+  const canView = check("stocks.view");
+  const canEdit = check("stocks.edit");
 
   const columns = [
     {
@@ -83,24 +87,32 @@ const StocksTable = ({
       key: "actions",
       render: (_, record) => (
         <Space>
-          <Button
-            icon={<EyeOutlined />}
-            size="small"
-            onClick={() => navigate(`/stocks/${record._id}/view`)}
-            type="dashed"
-          >
-            View
-          </Button>
+          {!canView ? (
+            <Tag color="error">View Restricted</Tag>
+          ) : (
+            <Button
+              icon={<EyeOutlined />}
+              size="small"
+              onClick={() => navigate(`/stocks/${record._id}/view`)}
+              type="dashed"
+            >
+              View
+            </Button>
+          )}
 
           {["initial", "in-transit"].includes(record.status) && (
             <>
-              <Button
-                icon={<EditOutlined />}
-                size="small"
-                onClick={() => navigate(`/stocks/${record._id}/edit`)}
-              >
-                Edit
-              </Button>
+              {!canEdit ? (
+                <Tag color="error">Edit Restricted</Tag>
+              ) : (
+                <Button
+                  icon={<EditOutlined />}
+                  size="small"
+                  onClick={() => navigate(`/stocks/${record._id}/edit`)}
+                >
+                  Edit
+                </Button>
+              )}
             </>
           )}
         </Space>

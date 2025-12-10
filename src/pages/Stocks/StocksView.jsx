@@ -15,11 +15,14 @@ import { useEffect } from "react";
 import dayjs from "dayjs";
 import { EditOutlined } from "@ant-design/icons";
 import StocksProductTable from "./StocksProductsTable";
+import { usePermission } from "../../hooks/usePermission";
 
 const StocksView = () => {
   const { id } = useParams();
   const { message } = App.useApp();
   const navigate = useNavigate();
+  const { check } = usePermission();
+  const canEdit = check("stocks.edit");
 
   const { data, loading, error } = useFetch(getStock, { id });
 
@@ -55,7 +58,7 @@ const StocksView = () => {
         extra={
           <>
             {(data?.stockIn?.status === "in-transit" ||
-              data?.stockIn?.status === "initial") && (
+              data?.stockIn?.status === "initial") && canEdit && (
               <Button
                 type="default"
                 icon={<EditOutlined />}
