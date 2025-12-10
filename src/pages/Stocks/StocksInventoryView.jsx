@@ -21,6 +21,7 @@ import { useParams } from "react-router-dom";
 import PageHeader from "../../components/PageHeader";
 import { useEffect, useState } from "react";
 import { useRefresh } from "../../hooks/useRefresh";
+import { usePermission } from "../../hooks/usePermission";
 
 const StocksInventoryView = () => {
   const { id } = useParams();
@@ -28,6 +29,8 @@ const StocksInventoryView = () => {
   const { data, loading, error } = useFetch(getStocksInventory, { id, key });
   const [stockBatchesData, setStockBatchesData] = useState([]);
   const { message } = App.useApp();
+  const { check } = usePermission();
+  const canPullOut = check("stocks.pullout");
 
   const handlePullOut = async (stockBatches) => {
     // console.log(stockBatches._id);
@@ -65,8 +68,10 @@ const StocksInventoryView = () => {
     if (data) {
       message.success("Stock details loaded successfully");
 
-      handleStockBatchesStatusChange();   
+      handleStockBatchesStatusChange();
     }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, message]);
 
   if (loading)
@@ -134,7 +139,9 @@ const StocksInventoryView = () => {
       render: (stockBatches, row) => {
         return (
           <>
-            {row?.status !== "pull-out" ? (
+            {!canPullOut ? (
+              <Tag color="error">Action Restricted</Tag>
+            ) : row?.status !== "pull-out" ? (
               <Popconfirm
                 title="Pull out stocks?"
                 description="Are you sure you want to pull out these stocks?"

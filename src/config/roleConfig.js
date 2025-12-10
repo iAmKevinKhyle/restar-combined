@@ -17,7 +17,8 @@ export const rolePermissions = {
       cancelled: true,
       add: true,
       view: true,
-      edit: true
+      edit: true,
+      pullout: true
     },
     sales: {
       generate_report: true,
