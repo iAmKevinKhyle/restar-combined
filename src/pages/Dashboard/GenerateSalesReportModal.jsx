@@ -23,9 +23,6 @@ import {
 } from "../../api/statsHandler";
 import { getAllInventory } from "./../../api/stocksHandler";
 
-const { RangePicker } = DatePicker;
-const { Title, Text } = Typography;
-
 export default function GenerateSalesReportModal({ open, onClose }) {
   const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();

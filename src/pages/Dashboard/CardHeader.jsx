@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Button, Popconfirm } from "antd";
 import GenerateSalesReportModal from "./GenerateSalesReportModal";
-import { useAuth } from "../../context/AuthContext";
+import { usePermission } from "../../hooks/usePermission";
 
 const CardHeader = ({
   title,
@@ -11,12 +11,13 @@ const CardHeader = ({
   className = "flex justify-between items-center mb-2",
 }) => {
   const [openReport, setOpenReport] = useState(false);
-  const { user } = useAuth();
+  const { check } = usePermission();
+  const canGenerateReport = check('sales.generate_report');
 
   return (
     <div className={className}>
       <h2>{title}</h2>
-      {["admin"].includes(user.role.toLowerCase()) &&
+      {canGenerateReport &&
         buttonText &&
         onButtonClick && (
           <>
