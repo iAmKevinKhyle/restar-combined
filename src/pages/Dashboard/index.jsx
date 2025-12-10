@@ -38,6 +38,8 @@ const Dashboard = () => {
     );
 
   const stats = data?.data;
+  console.log(stats);
+  
 
   return (
     <div className="p-6" style={{ backgroundColor: colorBgBase }}>
@@ -59,8 +61,8 @@ const Dashboard = () => {
               initial={
                 stats.stockStatus.find((s) => s._id === "initial")?.count
               }
-              lowStockCount={stats.stockAlert.lowStockCount[0].count}
-              outOfStockCount={stats.stockAlert.outOfStockCount[0].count}
+              lowStockCount={stats?.stockAlert?.lowStockCount[0]?.count || 0}
+              outOfStockCount={stats?.stockAlert?.outOfStockCount[0]?.count || 0}
               expiredProducts={stats.expiredProducts.length}
             />
           </div>
