@@ -10,9 +10,8 @@ import {
   Row,
   Col,
   App,
-  DatePicker,
-  List,
   Popconfirm,
+  List,
 } from "antd";
 import { PlusOutlined, ReloadOutlined } from "@ant-design/icons";
 import PageHeader from "../../components/PageHeader";
@@ -41,7 +40,10 @@ const StocksCreate = () => {
       const newStocks = {
         referenceNumber: values.referenceNumber,
         status: "initial",
-        productStocks: values.items,
+        productStocks: values.items.map((item) => ({
+          productId: item.productId,
+          quantity: item.quantity,
+        })),
       };
 
       // console.log(newStocks);
@@ -141,6 +143,7 @@ const StocksCreate = () => {
                                 form.setFieldValue(["items", field.name], {
                                   name: selectedProduct.productName,
                                   productId: selectedProduct._id,
+                                  barcode: selectedProduct.barcode,
                                   quantity: 1,
                                 });
 
@@ -178,6 +181,21 @@ const StocksCreate = () => {
                             {
                               required: true,
                               message: "Product ID is required",
+                            },
+                          ]}
+                          hidden
+                        >
+                          <Input disabled />
+                        </Form.Item>
+
+                        <Form.Item
+                          label="Barcode"
+                          name={[field.name, "barcode"]}
+                          style={{ marginBottom: 0 }}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Product Barcode is required",
                             },
                           ]}
                         >

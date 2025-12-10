@@ -147,7 +147,9 @@ const StocksEdit = () => {
       message.success(res.message || "Marked as delivered successfully!");
       navigate("/stocks/delivered");
     } catch (error) {
-      message.error(error?.errorFields[0]?.errors[0] ?? "Failed to patch stocks!");
+      message.error(
+        error?.errorFields[0]?.errors[0] ?? "Failed to patch stocks!"
+      );
     }
   };
 
@@ -269,6 +271,7 @@ const StocksEdit = () => {
                                               ...item,
                                               name: selectedProduct.productName,
                                               productId: selectedProduct._id,
+                                              barcode: selectedProduct.barcode,
                                               quantity: 1,
                                             }
                                           : item
@@ -282,7 +285,9 @@ const StocksEdit = () => {
                                 showSearch
                                 optionFilterProp="name"
                                 popupMatchSelectWidth={false}
-                                disabled={["in-transit"].includes(data.stockIn.status)}
+                                disabled={["in-transit"].includes(
+                                  data.stockIn.status
+                                )}
                               >
                                 {items.map((p) => (
                                   <Option
@@ -309,6 +314,21 @@ const StocksEdit = () => {
                                   message: "Product ID is required",
                                 },
                               ]}
+                              hidden
+                            >
+                              <Input disabled />
+                            </Form.Item>
+
+                            <Form.Item
+                              label="Barcode"
+                              name={[field.name, "barcode"]}
+                              style={{ marginBottom: 0 }}
+                              rules={[
+                                {
+                                  required: true,
+                                  message: "Product Barcode is required",
+                                },
+                              ]}
                             >
                               <Input disabled />
                             </Form.Item>
@@ -333,7 +353,9 @@ const StocksEdit = () => {
                                     form.getFieldValue("items") || []
                                   )
                                 }
-                                disabled={["in-transit"].includes(data.stockIn.status)}
+                                disabled={["in-transit"].includes(
+                                  data.stockIn.status
+                                )}
                               />
                             </Form.Item>
                           </Col>
@@ -445,12 +467,14 @@ const StocksEdit = () => {
                         );
                         const itemCost =
                           product && product.currentCost
-                            ? parseFloat(product.currentCost) + " x " + item.quantity + " "
+                            ? parseFloat(product.currentCost) +
+                              " x " +
+                              item.quantity +
+                              " "
                             : "0 x 0 ";
                         return itemCost;
                       })()}
-                      = 
-                      ₱
+                      = ₱
                       {(() => {
                         const product = items.find(
                           (p) => p._id === item.productId
