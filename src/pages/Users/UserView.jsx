@@ -7,12 +7,15 @@ import { getUser } from "../../api/usersHandler";
 import { useEffect } from "react";
 import dayjs from "dayjs";
 import { EditOutlined } from "@ant-design/icons";
+import { usePermission } from "../../hooks/usePermission";
 
 const UserView = () => {
   const { id } = useParams();
   const { message } = App.useApp();
   const { data, loading, error } = useFetch(getUser, { id });
   const navigate = useNavigate();
+  const { check } = usePermission();
+  const canEdit = check("users.edit");
 
   useEffect(() => {
     if (data) {
@@ -51,14 +54,16 @@ const UserView = () => {
         title={`User Details: ${data?.fullName}`}
         className="mx-auto shadow-md"
         extra={
-          <Button
-            icon={<EditOutlined />}
-            onClick={() => {
-              navigate(`/users/${id}/edit`);
-            }}
-          >
-            Edit
-          </Button>
+          canEdit && (
+            <Button
+              icon={<EditOutlined />}
+              onClick={() => {
+                navigate(`/users/${id}/edit`);
+              }}
+            >
+              Edit
+            </Button>
+          )
         }
       >
         <Descriptions column={1} bordered size="middle">

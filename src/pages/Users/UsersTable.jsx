@@ -13,6 +13,7 @@ import PageHeader from "../../components/PageHeader";
 import ExportButton from "./../../components/ExportButton";
 import { getAllUser } from "./../../api/usersHandler";
 import dayjs from "dayjs";
+import { usePermission } from "./../../hooks/usePermission";
 
 const { Option } = Select;
 
@@ -31,6 +32,9 @@ const UsersTable = () => {
     role: searchParams.get("role"),
     status: searchParams.get("status"),
   });
+  const { check } = usePermission();
+  const canView = check("users.view");
+  const canEdit = check("users.edit");
 
   const fetchData = async (params = {}, clean = false) => {
     setLoading(true);
@@ -167,9 +171,22 @@ const UsersTable = () => {
       dataIndex: "role",
       key: "role",
       render: (role) => {
-        return <Tag className="capitalize" color={role.toLowerCase() === "admin" ? "success" : role === "manager" ? "blue" : "orange"}>{role}</Tag>
-        // return role.toLowerCase() === "admin" ? 
-      }
+        return (
+          <Tag
+            className="capitalize"
+            color={
+              role.toLowerCase() === "admin"
+                ? "success"
+                : role === "manager"
+                ? "blue"
+                : "orange"
+            }
+          >
+            {role}
+          </Tag>
+        );
+        // return role.toLowerCase() === "admin" ?
+      },
     },
     {
       title: "Created",
@@ -178,11 +195,12 @@ const UsersTable = () => {
       render: (createdBy, record) => {
         return (
           <>
-            <span>{createdBy?.fullName || "---"}</span><br />
+            <span>{createdBy?.fullName || "---"}</span>
+            <br />
             <span>{dayjs(record?.createdAt).format("MM/DD/YYYY")}</span>
           </>
-        )
-      }
+        );
+      },
     },
     {
       title: "Updated",
@@ -191,11 +209,12 @@ const UsersTable = () => {
       render: (updatedBy, record) => {
         return (
           <>
-            <span>{updatedBy?.fullName || "---"}</span><br />
+            <span>{updatedBy?.fullName || "---"}</span>
+            <br />
             <span>{dayjs(record.updatedAt).format("MM/DD/YYYY")}</span>
           </>
-        )
-      }
+        );
+      },
     },
     {
       title: "Status",
@@ -225,46 +244,32 @@ const UsersTable = () => {
       key: "actions",
       render: (_, record) => (
         <Space>
-          <Button
-            icon={<EyeOutlined />}
-            size="small"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(`/users/${record._id}/view`);
-            }}
-          >
-            View
-          </Button>
-          <Button
-            icon={<EditOutlined />}
-            size="small"
-            type="primary"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(`/users/${record._id}/edit`);
-            }}
-          >
-            Edit
-          </Button>
-          {/* <Popconfirm
-            title={`Are you sure you want to delete ${record.username}?`}
-            onConfirm={(e) => {
-              e?.stopPropagation();
-              handleUserDelete(record._id);
-            }}
-            onCancel={(e) => e.stopPropagation()}
-            okText="Yes"
-            cancelText="No"
-          >
+          {canView && (
             <Button
-              icon={<DeleteOutlined />}
+              icon={<EyeOutlined />}
               size="small"
-              danger
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/users/${record._id}/view`);
+              }}
             >
-              Delete
+              View
             </Button>
-          </Popconfirm> */}
+          )}
+          {canEdit && (
+            <Button
+              icon={<EditOutlined />}
+              size="small"
+              type="primary"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/users/${record._id}/edit`);
+              }}
+            >
+              Edit
+            </Button>
+          )}
+          {!canEdit && !canView && <Tag color="error">No Actions Available</Tag>}
         </Space>
       ),
     },
