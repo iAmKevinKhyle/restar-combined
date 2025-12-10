@@ -104,7 +104,6 @@ const StocksCreate = () => {
 
           {/* Items Multi-Select */}
           {/* ITEMS SECTION */}
-          {/* todo: add a manual product refresh button: added but untested */}
           <label className="block mb-2">Items</label>
           <Form.List name="items">
             {(fields, { add, remove }) => (

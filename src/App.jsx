@@ -138,8 +138,8 @@ function App() {
             }
           />
 
-          {/* <Route path="restar/receipt/share" element={<QrScanShareReceipt />} />
-          <Route path="restar/receipt/:id/share/download" element={<ReceiptShareDownload />} /> */}
+          {/* <Route path="restar/receipt/share" element={<QrScanShareReceipt />} /> */}
+          {/* <Route path="restar/receipt/:id/share/download" element={<ReceiptShareDownload />} /> */}
         </Route>
 
         {/* SECURE APP LAYOUT (NO ProtectedRoute HERE) */}

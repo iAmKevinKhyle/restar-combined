@@ -29,7 +29,6 @@ const Products = () => {
 
   return (
     <div className="p-6 min-h-full" style={{ backgroundColor: colorBgBase }}>
-      {/* todo: add cost and selling price update */}
       <Routes>
         <Route index element={<Navigate to="list" replace />} />
 
