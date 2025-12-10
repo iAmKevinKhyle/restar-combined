@@ -208,6 +208,8 @@ function App() {
           
           <Route path="users/profile" element={<UserProfile />} />
           <Route path="not-found" element={<NotFound />} />
+
+          {/* todo: fix this its not working properly */}
           <Route path="*" element={
             isAuthenticated ? <Navigate to="/not-found" replace /> : <Navigate to="/restar/login" replace />
           } />

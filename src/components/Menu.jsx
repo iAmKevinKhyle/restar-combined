@@ -17,14 +17,16 @@ const rawItems = [
   { label: "Checkout", key: "/checkout", icon: <ShoppingCartOutlined /> },
   {
     label: "Products",
+    key: "/products",
     icon: <ProductOutlined />,
     children: [
-      { label: "Product List", key: "/products" },
+      { label: "Product List", key: "/products/list" },
       { label: "Add New Product", key: "/products/add" },
     ],
   },
   {
     label: "Stocks",
+    key: "/stocks",
     icon: <TruckOutlined />,
     children: [
       { label: "Inventory", key: "/stocks/inventory" },
@@ -46,8 +48,9 @@ const rawItems = [
   {
     label: "Users",
     icon: <UsergroupAddOutlined />,
+    key: "/users",
     children: [
-      { label: "Users List", key: "/users" },
+      { label: "Users List", key: "/users/list" },
       { label: "Add User", key: "/users/add" },
     ],
   },
@@ -63,24 +66,34 @@ const MenuItems = ({ setDrawerVisible }) => {
     token: { colorTextBase, colorBgContainer },
   } = theme.useToken();
 
-  const allowedMenus = rolePermissions[user?.role?.toLowerCase()] || [];
+  const allowed = rolePermissions[user?.role?.toLowerCase()] || {};
 
-  // Filter top-level menu items based on role
   const allowedItems = rawItems
     .map((item) => {
-      // Check if top-level menu key is allowed
       const key = item.key?.replace("/", "").toLowerCase();
-      const isAllowed = key
-        ? allowedMenus.includes(key)
-        : allowedMenus.includes(item.label.toLowerCase());
+      const perm = allowed[key];
 
-      if (item.children && isAllowed) {
-        return { ...item }; // show all children if parent is allowed
-      }
+      // If no permission → skip this whole menu
+      if (!perm) return null;
 
-      if (!item.children && isAllowed) return item;
+      // If the item has no children → return directly
+      if (!item.children) return item;
 
-      return null;
+      // If parent has children, filter them using rolePermissions
+      const filteredChildren = item.children.filter((child) => {
+        const childKey = child.key
+          .replace(item.key, "") // remove parent prefix
+          .replace("/", "")
+          .toLowerCase();
+
+        // childKey = "add", "inventory", "delivered"
+        return perm[childKey];
+      });
+
+      // If role has no allowed children → hide entire menu
+      if (filteredChildren.length === 0) return null;
+
+      return { ...item, children: filteredChildren };
     })
     .filter(Boolean);
 

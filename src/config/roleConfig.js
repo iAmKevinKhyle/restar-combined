@@ -1,6 +1,65 @@
-// roleConfig.js
 export const rolePermissions = {
-  admin: ["dashboard", "products", "stocks", "sales", "users", "settings", "checkout"],
-  manager: ["dashboard", "products", "stocks", "sales"],
-  cashier: ["dashboard", "stocks", "checkout", "sales"],
+  admin: {
+    dashboard: true,
+    checkout: true,
+    products: {
+      list: true,
+      view: true,
+      add: true,
+      edit: true
+    },
+    stocks: {
+      inventory: true,
+      initial: true,
+      intransit: true,
+      delivered: true,
+      cancelled: true,
+      add: true,
+      view: true,
+      edit: true
+    },
+    sales: true,
+    users: {
+      list: true,
+      add: true,
+      view: true,
+      edit: true,
+    },
+    settings: true
+  },
+
+  manager: {
+    dashboard: true,
+    products: {
+      list: true,
+      view: true,
+      add: true,
+      edit: true
+    },
+    stocks: {
+      inventory: true,
+      initial: true,
+      intransit: true,
+      delivered: true,
+      cancelled: true,
+      add: true,
+      view: true,
+      edit: true
+    },
+    sales: true,
+  },
+
+  cashier: {
+    dashboard: true,
+    checkout: true,
+    sales: true,
+    stocks: {
+      inventory: true,
+      view: true
+    },
+    products: {
+      list: true,
+      view: true
+    }
+  },
 };
