@@ -21,6 +21,7 @@ const PrintReceiptModal = ({ open, onPrint, onCancel }) => {
       onOk={onPrint}
       onCancel={onCancel}
       okText="Print Receipt"
+      // cancelText="Share E-Receipt"
       cancelText="Close"
       centered
       styles={{
@@ -40,7 +41,7 @@ const PrintReceiptModal = ({ open, onPrint, onCancel }) => {
           alignItems: "center"
         }}
       >
-        <p style={{ fontSize: 16 }}>Do you want to print the receipt?</p>
+        <p style={{ fontSize: 16 }}>Do you want to a receipt?</p>
 
         <FileTextOutlined
           style={{

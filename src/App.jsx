@@ -22,6 +22,8 @@ import SystemLogin from "./pages/Auth/SystemLogin";
 import Products from "./pages/Products";
 import Stocks from "./pages/Stocks";
 import PermissionDenied from "./PermissionDenied";
+// import QrScanShareReceipt from "./pages/Checkout/QrScanShareReceipt";
+// import ReceiptShareDownload from "./pages/Checkout/ReceiptShareDownload";
 
 function App() {
   const [darkTheme, setDarkTheme] = useState(true);
@@ -135,6 +137,9 @@ function App() {
               <SystemLogin toggleTheme={toggleTheme} darkTheme={darkTheme} />
             }
           />
+
+          {/* <Route path="restar/receipt/share" element={<QrScanShareReceipt />} />
+          <Route path="restar/receipt/:id/share/download" element={<ReceiptShareDownload />} /> */}
         </Route>
 
         {/* SECURE APP LAYOUT (NO ProtectedRoute HERE) */}

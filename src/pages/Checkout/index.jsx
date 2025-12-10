@@ -18,8 +18,9 @@ import { PlusOutlined } from "@ant-design/icons";
 import { useProducts } from "../../hooks/useProducts";
 import { completeSales } from "../../api/salesHandler";
 import PrintReceiptModal from "./PrintReceiptModal";
-import FloatingDraggableScannerTester from "./FloatingDraggableScannerTester";
+// import FloatingDraggableScannerTester from "./FloatingDraggableScannerTester";
 import useBarcodeScanner from "../../hooks/useBarcodeScanner";
+import usePrintReceipt from "../../hooks/usePrintReceipt";
 
 const { Option } = Select;
 
@@ -32,6 +33,9 @@ const CheckoutPage = () => {
   const [amountPaid, setAmountPaid] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [scanEnabled] = useState(true);
+  const [invoiceId, setInvoiceId] = useState(null);
+  const { printReceipt } = usePrintReceipt(invoiceId);
+  // let customerWindow = null;
 
   const {
     token: { colorBgBase },
@@ -57,6 +61,8 @@ const CheckoutPage = () => {
         throw new Error(res.message || "Checkout went wrong!");
       }
 
+      setInvoiceId(res.data._id);
+
       message.success(res.message || "Checkout Completed Successfully!");
       setShowModal(true);
     } catch (error) {
@@ -80,13 +86,10 @@ const CheckoutPage = () => {
       setOverAllCost(total);
     },
     [items]
-
-    
   );
 
   const onPrint = () => {
-    // todo: call the printing function here
-    console.log("Printing...");
+    printReceipt();
 
     setShowModal(false);
     clearCheckoutForm();
@@ -95,13 +98,42 @@ const CheckoutPage = () => {
   const onCancel = () => {
     setShowModal(false);
     clearCheckoutForm();
-  };
+  }
+
+  // const onShare = () => {
+  //   const url = "/restar/receipt/share";
+
+  //   if (!customerWindow || customerWindow.closed) {
+  //     customerWindow = window.open(
+  //       url,
+  //       "customerScreen",
+  //       "width=800,height=600"
+  //     );
+  //   }
+
+  //   // Wait for "READY" from customer screen
+  //   const listener = (event) => {
+  //     if (event.data.type === "READY") {
+  //       console.log("Customer screen ready! Sending QR…");
+
+  //       customerWindow.postMessage({ type: "SHOW_RECEIPT", invoiceId }, "*");
+
+  //       window.removeEventListener("message", listener);
+  //     }
+  //   };
+
+  //   window.addEventListener("message", listener);
+
+  //   setShowModal(false);
+  //   clearCheckoutForm();
+  // };
 
   const clearCheckoutForm = () => {
     form.resetFields();
     form.setFieldsValue({ items: [] });
     setOverAllCost(0);
     setAmountPaid(0);
+    // setInvoiceId(null);
   };
 
   const handleBarcodeScanned = useCallback(
@@ -473,6 +505,24 @@ const CheckoutPage = () => {
           <br />
           <Form.Item>
             <div className="flex gap-2 justify-end">
+              {/* Open QR Receipt Window Sharer */}
+              {/* <Button
+                type="dashed"
+                onClick={() => {
+                  const url = "/restar/receipt/share";
+
+                  if (!customerWindow || customerWindow.closed) {
+                    customerWindow = window.open(
+                      url,
+                      "customerScreen",
+                      "width=800,height=600"
+                    );
+                  }
+                }}
+              >
+                Open E-Receipt Share Window
+              </Button> */}
+
               {/* Place Order */}
               <Popconfirm
                 title="Are you sure you want to confirm this order?"
