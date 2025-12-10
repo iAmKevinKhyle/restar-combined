@@ -181,8 +181,6 @@ const StocksEdit = () => {
         isExpirable: s.productId.isExpirable,
       }));
 
-      console.log(data);
-
       form.setFieldsValue({
         referenceNumber: data.stockIn.referenceNumber,
         status: data.stockIn.status,
