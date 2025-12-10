@@ -1,38 +1,49 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { theme } from "antd";
+import ProtectedRoute from "../../components/ProtectedRoute";
+
 import NotFound from "../../NotFound";
 import StocksCreate from "./StocksCreate";
 import StocksInitial from "./StocksInitial";
 import StocksDelivered from "./StocksDelivered";
 import StocksInTransit from "./StocksInTransit";
-import StocksView from "./StocksView";
-import StocksEdit from "./StocksEdit";
 import StocksCancelled from "./StocksCancelled";
 import StocksInventory from "./StocksInventory";
 import StocksInventoryView from "./StocksInventoryView";
+import StocksView from "./StocksView";
+import StocksEdit from "./StocksEdit";
 
 const Stocks = () => {
   const {
     token: { colorBgBase },
   } = theme.useToken();
 
-  return (
-    <div
-      className="p-6 min-h-full"
-      style={{ backgroundColor: colorBgBase }}
-    >
-      <Routes>
-        <Route index element={<Navigate to={"initial"} />} />
-        <Route path="inventory" element={<StocksInventory />} />
-        <Route path="add" element={<StocksCreate />} />
-        <Route path="initial" element={<StocksInitial />} />
-        <Route path="in-transit" element={<StocksInTransit />} />
-        <Route path="delivered" element={<StocksDelivered />} />
-        <Route path="cancelled" element={<StocksCancelled />} />
+  // Map route paths to required permission keys in roleConfig
+  const routes = [
+    { path: "inventory", element: <StocksInventory />, permission: "stocks.inventory" },
+    { path: "add", element: <StocksCreate />, permission: "stocks.add" },
+    { path: "initial", element: <StocksInitial />, permission: "stocks.initial" },
+    { path: "in-transit", element: <StocksInTransit />, permission: "stocks.intransit" },
+    { path: "delivered", element: <StocksDelivered />, permission: "stocks.delivered" },
+    { path: "cancelled", element: <StocksCancelled />, permission: "stocks.cancelled" },
+    { path: ":id/view", element: <StocksView />, permission: "stocks.view" },
+    { path: "inventory/:id/view", element: <StocksInventoryView />, permission: "stocks.inventory" },
+    { path: ":id/edit", element: <StocksEdit />, permission: "stocks.edit" },
+  ];
 
-        <Route path=":id/view" element={<StocksView />} />
-        <Route path="inventory/:id/view" element={<StocksInventoryView />} />
-        <Route path=":id/edit" element={<StocksEdit />} />
+  return (
+    <div className="p-6 min-h-full" style={{ backgroundColor: colorBgBase }}>
+      <Routes>
+        <Route index element={<Navigate to="initial" />} />
+
+        {routes.map((r) => (
+          <Route
+            key={r.path}
+            element={<ProtectedRoute required={r.permission} />}
+          >
+            <Route path={r.path} element={r.element} />
+          </Route>
+        ))}
 
         <Route path="*" element={<NotFound />} />
       </Routes>
