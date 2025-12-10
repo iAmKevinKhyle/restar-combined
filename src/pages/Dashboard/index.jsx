@@ -38,8 +38,6 @@ const Dashboard = () => {
     );
 
   const stats = data?.data;
-  console.log(stats);
-  
 
   return (
     <div className="p-6" style={{ backgroundColor: colorBgBase }}>
