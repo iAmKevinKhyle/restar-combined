@@ -112,7 +112,7 @@ const StocksEdit = () => {
       }
 
       message.success(res.message || "Stocks dispatched successfully!");
-      navigate("/stocks/in-transit");
+      navigate("/stocks/intransit");
     } catch (error) {
       message.error("Failed to dispatch stocks: " + error);
     }

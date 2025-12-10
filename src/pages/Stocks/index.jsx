@@ -23,7 +23,7 @@ const Stocks = () => {
     { path: "inventory", element: <StocksInventory />, permission: "stocks.inventory" },
     { path: "add", element: <StocksCreate />, permission: "stocks.add" },
     { path: "initial", element: <StocksInitial />, permission: "stocks.initial" },
-    { path: "in-transit", element: <StocksInTransit />, permission: "stocks.intransit" },
+    { path: "intransit", element: <StocksInTransit />, permission: "stocks.intransit" },
     { path: "delivered", element: <StocksDelivered />, permission: "stocks.delivered" },
     { path: "cancelled", element: <StocksCancelled />, permission: "stocks.cancelled" },
     { path: ":id/view", element: <StocksView />, permission: "stocks.view" },

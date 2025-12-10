@@ -32,7 +32,7 @@ const rawItems = [
       { label: "Inventory", key: "/stocks/inventory" },
       { label: "Add Stocks", key: "/stocks/add" },
       { label: "Stocks Initial", key: "/stocks/initial" },
-      { label: "Stocks In-Transit", key: "/stocks/in-transit" },
+      { label: "Stocks In-Transit", key: "/stocks/intransit" },
       { label: "Stocks Delivered", key: "/stocks/delivered" },
       { label: "Stocks Cancelled", key: "/stocks/cancelled" },
     ],
