@@ -16,7 +16,6 @@ import dayjs from "dayjs";
 import ReceiptPrintButton from "./ReceiptPrintButton";
 import ReturnRefundComponent from "./ReturnRefundComponent";
 import { useRefresh } from "../../hooks/useRefresh";
-import { useAuth } from "../../context/AuthContext";
 import { usePermission } from "./../../hooks/usePermission";
 
 const { Text } = Typography;
@@ -25,7 +24,6 @@ const SalesView = () => {
   const { id } = useParams();
   const { refresh, key } = useRefresh();
   const { data, loading, error } = useFetch(getSales, { id, key });
-  const { user } = useAuth();
   const { check } = usePermission();
   const canPrintReceipt = check("sales.print_receipt");
   const canRefundItems = check("sales.refund_items");
@@ -175,32 +173,28 @@ const SalesView = () => {
               render: (date) =>
                 date ? dayjs(date).format("MMM DD, YYYY") : "—",
             },
-            ...(["manager", "admin"].includes(user?.role)
-              ? [
-                  {
-                    title: "Actions",
-                    key: "actions",
-                    width: 150,
-                    render: (_, record) => {
-                      return !canRefundItems ? (
-                        <Tag color="error" className="capitalize">
-                          Action Restricted
-                        </Tag>
-                      ) : record.status === "returned" ? (
-                        <Tag color="orange" className="capitalize">
-                          Already Returned
-                        </Tag>
-                      ) : (
-                        <ReturnRefundComponent
-                          name={record.productName}
-                          id={record._id}
-                          refresh={refresh}
-                        />
-                      );
-                    },
-                  },
-                ]
-              : []),
+            {
+              title: "Actions",
+              key: "actions",
+              width: 150,
+              render: (_, record) => {
+                return !canRefundItems ? (
+                  <Tag color="error" className="capitalize">
+                    Action Restricted
+                  </Tag>
+                ) : record.status === "returned" ? (
+                  <Tag color="orange" className="capitalize">
+                    Already Returned
+                  </Tag>
+                ) : (
+                  <ReturnRefundComponent
+                    name={record.productName}
+                    id={record._id}
+                    refresh={refresh}
+                  />
+                );
+              },
+            },
           ]}
           scroll={{ x: "max-content" }}
           className="whitespace-nowrap"
