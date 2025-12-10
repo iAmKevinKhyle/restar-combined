@@ -495,12 +495,12 @@ const CheckoutPage = () => {
           />
         )}
 
-        <FloatingDraggableScannerTester
+        {/* <FloatingDraggableScannerTester
           onScan={(code) => {
             // console.log("SCANNED:", code);
             handleBarcodeScanned(code);
           }}
-        />
+        /> */}
       </Card>
     </div>
   );
