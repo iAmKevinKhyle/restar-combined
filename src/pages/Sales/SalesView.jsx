@@ -17,6 +17,7 @@ import ReceiptPrintButton from "./ReceiptPrintButton";
 import ReturnRefundComponent from "./ReturnRefundComponent";
 import { useRefresh } from "../../hooks/useRefresh";
 import { useAuth } from "../../context/AuthContext";
+import { usePermission } from "./../../hooks/usePermission";
 
 const { Text } = Typography;
 
@@ -25,6 +26,9 @@ const SalesView = () => {
   const { refresh, key } = useRefresh();
   const { data, loading, error } = useFetch(getSales, { id, key });
   const { user } = useAuth();
+  const { check } = usePermission();
+  const canPrintReceipt = check("sales.print_receipt");
+  const canRefundItems = check("sales.refund_items");
 
   if (loading)
     return (
@@ -50,7 +54,7 @@ const SalesView = () => {
         title={`Sales Details: ${data?.data?.invoiceNumber}`}
         className="mx-auto shadow-md"
         extra={
-          ["cashier", "admin"].includes(user?.role) && (
+          canPrintReceipt && (
             <ReceiptPrintButton
               id={id}
               title="Print"
@@ -178,7 +182,11 @@ const SalesView = () => {
                     key: "actions",
                     width: 150,
                     render: (_, record) => {
-                      return record.status === "returned" ? (
+                      return !canRefundItems ? (
+                        <Tag color="error" className="capitalize">
+                          Action Restricted
+                        </Tag>
+                      ) : record.status === "returned" ? (
                         <Tag color="orange" className="capitalize">
                           Already Returned
                         </Tag>

@@ -22,6 +22,8 @@ export const rolePermissions = {
     },
     sales: {
       generate_report: true,
+      print_receipt: true,
+      refund_items: true
     },
     users: {
       list: true,
@@ -49,15 +51,20 @@ export const rolePermissions = {
       cancelled: true,
       add: true,
       view: true,
-      edit: true
+      edit: true,
+      pullout: true,
     },
-    sales: true,
+    sales: {
+      refund_items: true
+    },
   },
 
   cashier: {
     dashboard: true,
     checkout: true,
-    sales: true,
+    sales: {
+      print_receipt: true,
+    },
     stocks: {
       inventory: true,
       view: true
