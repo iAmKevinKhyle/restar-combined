@@ -21,6 +21,7 @@ import UserProfile from "./pages/Users/UserProfile";
 import SystemLogin from "./pages/Auth/SystemLogin";
 import Products from "./pages/Products";
 import Stocks from "./pages/Stocks";
+import PermissionDenied from "./PermissionDenied";
 
 function App() {
   const [darkTheme, setDarkTheme] = useState(true);
@@ -207,6 +208,7 @@ function App() {
           </Route>
           
           <Route path="users/profile" element={<UserProfile />} />
+          <Route path="permission-denied" element={<PermissionDenied />} />
           <Route path="not-found" element={<NotFound />} />
 
           {/* todo: fix this its not working properly */}

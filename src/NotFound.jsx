@@ -21,12 +21,12 @@ const NotFound = () => {
         <Result
           status="404"
           title={
-            <span className="text-4xl font-bold text-gray-800 drop-shadow-sm">
+            <span className="text-4xl font-bold drop-shadow-sm">
               Page Not Found
             </span>
           }
           subTitle={
-            <span className="text-gray-600 text-lg">
+            <span className="text-lg">
               The page you're looking for doesn't exist or has been moved.
             </span>
           }

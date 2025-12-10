@@ -38,7 +38,7 @@ export default function ProtectedRoute({ required }) {
     const pathSegments = required.split(".");
     const permitted = hasPermission(allowedRoutes, pathSegments);
 
-    if (!permitted) return <Navigate to="/not-found" replace />;
+    if (!permitted) return <Navigate to="/permission-denied" replace />;
   }
 
   return <Outlet />;
