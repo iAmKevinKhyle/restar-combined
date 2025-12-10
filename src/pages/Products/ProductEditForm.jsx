@@ -26,6 +26,7 @@ import { useFetch } from "../../hooks/useFetch";
 import ProductSelect from "../../components/ProductSelect";
 import { useRefresh } from "../../hooks/useRefresh";
 import UpdatePriceButton from "./UpdatePriceButton";
+import { usePermission } from "../../hooks/usePermission";
 
 const { Option } = Select;
 
@@ -37,6 +38,8 @@ const ProductEditForm = () => {
   const { id } = useParams();
   const { key, refresh } = useRefresh();
   const { data, loading } = useFetch(getProduct, { id, key });
+  const { check } = usePermission();
+  const canUpdatePrice = check("products.update_price");
 
   // Load product details
   useEffect(() => {
@@ -243,20 +246,24 @@ const ProductEditForm = () => {
                 </Popconfirm>
               </Col>
               <Col className="flex gap-2">
-                <UpdatePriceButton
-                  product={data}
-                  onUpdate={onUpdate}
-                  type="cpd"
-                  size="default"
-                  title="Update Cost Price"
-                  />
-                <UpdatePriceButton
-                  product={data}
-                  onUpdate={onUpdate}
-                  type="spd"
-                  size="default"
-                  title="Update Selling Price"
-                />
+                {canUpdatePrice && (
+                  <>
+                    <UpdatePriceButton
+                      product={data}
+                      onUpdate={onUpdate}
+                      type="cpd"
+                      size="default"
+                      title="Update Cost Price"
+                    />
+                    <UpdatePriceButton
+                      product={data}
+                      onUpdate={onUpdate}
+                      type="spd"
+                      size="default"
+                      title="Update Selling Price"
+                    />
+                  </>
+                )}
               </Col>
             </Row>
           </Form>

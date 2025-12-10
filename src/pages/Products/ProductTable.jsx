@@ -14,6 +14,7 @@ import PageHeader from "../../components/PageHeader";
 import ExportButton from "./../../components/ExportButton";
 import ProductSelect from "../../components/ProductSelect";
 import dayjs from "dayjs";
+import { usePermission } from "./../../hooks/usePermission";
 
 const { Option } = Select;
 
@@ -32,6 +33,9 @@ const ProductTable = () => {
     category: searchParams.get("category"),
     status: searchParams.get("status"),
   });
+  const { check } = usePermission();
+  const canEdit = check("products.edit");
+  const canView = check("products.view");
 
   const fetchData = async (params = {}, clean = false) => {
     setLoading(true);
@@ -146,11 +150,6 @@ const ProductTable = () => {
   };
 
   const columns = [
-    // {
-    //   title: "Product ID",
-    //   dataIndex: "_id",
-    //   key: "_id",
-    // },
     {
       title: "Product No.",
       dataIndex: "productNumber",
@@ -239,27 +238,31 @@ const ProductTable = () => {
       key: "actions",
       render: (_, record) => (
         <Space>
-          <Button
-            icon={<EyeOutlined />}
-            size="small"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(`/products/${record._id}/view`);
-            }}
-          >
-            View
-          </Button>
-          <Button
-            icon={<EditOutlined />}
-            size="small"
-            type="primary"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(`/products/${record._id}/edit`);
-            }}
-          >
-            Edit
-          </Button>
+          {canView && (
+            <Button
+              icon={<EyeOutlined />}
+              size="small"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/products/${record._id}/view`);
+              }}
+            >
+              View
+            </Button>
+          )}
+          {canEdit && (
+            <Button
+              icon={<EditOutlined />}
+              size="small"
+              type="primary"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/products/${record._id}/edit`);
+              }}
+            >
+              Edit
+            </Button>
+          )}
         </Space>
       ),
     },

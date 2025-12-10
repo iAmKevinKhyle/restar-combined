@@ -6,7 +6,8 @@ export const rolePermissions = {
       list: true,
       view: true,
       add: true,
-      edit: true
+      edit: true,
+      update_price: true,
     },
     stocks: {
       inventory: true,
@@ -36,7 +37,8 @@ export const rolePermissions = {
       list: true,
       view: true,
       add: true,
-      edit: true
+      edit: true,
+      update_price: true,
     },
     stocks: {
       inventory: true,

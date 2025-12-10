@@ -1,8 +1,12 @@
 import { Button, Table, Tag } from "antd";
 import dayjs from "dayjs";
 import UpdatePriceButton from "./UpdatePriceButton";
+import { usePermission } from "./../../hooks/usePermission";
 
 const PriceTable = ({ title, data, type, product, onUpdate }) => {
+  const { check } = usePermission();
+  const canUpdatePrice = check("products.update_price");
+
   const productPriceColumns = [
     {
       title: "Date",
@@ -25,11 +29,16 @@ const PriceTable = ({ title, data, type, product, onUpdate }) => {
       dataIndex: "priceStatus",
       key: "priceStatus",
       render: (value) => {
-        return <Tag color={
-          value === "active" ? "green" : "volcano"
-        } className="capitalize">{value}</Tag> 
+        return (
+          <Tag
+            color={value === "active" ? "green" : "volcano"}
+            className="capitalize"
+          >
+            {value}
+          </Tag>
+        );
       },
-    }
+    },
   ];
   const productCostColumns = [
     {
@@ -53,11 +62,16 @@ const PriceTable = ({ title, data, type, product, onUpdate }) => {
       dataIndex: "costStatus",
       key: "costStatus",
       render: (value) => {
-        return <Tag color={
-          value === "active" ? "green" : "volcano"
-        } className="capitalize">{value}</Tag> 
+        return (
+          <Tag
+            color={value === "active" ? "green" : "volcano"}
+            className="capitalize"
+          >
+            {value}
+          </Tag>
+        );
       },
-    }
+    },
   ];
 
   return (
@@ -72,12 +86,16 @@ const PriceTable = ({ title, data, type, product, onUpdate }) => {
         return (
           <div className="flex justify-between align-middle">
             <span>{title}</span>
-            <UpdatePriceButton
-              product={product}
-              onUpdate={onUpdate}
-              type={type}
-              title={type === "cpd" ? "Update Cost Price" : "Update Selling Price"}
-            />
+            {canUpdatePrice && (
+              <UpdatePriceButton
+                product={product}
+                onUpdate={onUpdate}
+                type={type}
+                title={
+                  type === "cpd" ? "Update Cost Price" : "Update Selling Price"
+                }
+              />
+            )}
           </div>
         );
       }}

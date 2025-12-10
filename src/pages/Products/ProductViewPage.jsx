@@ -9,6 +9,7 @@ import dayjs from "dayjs";
 import { EditOutlined } from "@ant-design/icons";
 import { updateCostPrice, updateSellingPrice } from "../../api/productHandler";
 import { useRefresh } from "./../../hooks/useRefresh";
+import { usePermission } from "./../../hooks/usePermission";
 
 const ProductViewPage = () => {
   const { id } = useParams();
@@ -18,6 +19,8 @@ const ProductViewPage = () => {
   const [sellingPriceData, SetSellingPriceData] = useState([]);
   const { key, refresh } = useRefresh();
   const { data, loading, error } = useFetch(getProduct, { id, key });
+  const { check } = usePermission();
+  const canEdit = check("products.edit");
 
   const onUpdate = async (id, newPrice, type) => {
     try {
@@ -77,14 +80,18 @@ const ProductViewPage = () => {
         title={`${data.productName} - Product Details`}
         variant={false}
         extra={
-          <Button
-            icon={<EditOutlined />}
-            onClick={() => {
-              navigate(`/products/${id}/edit`);
-            }}
-          >
-            Edit
-          </Button>
+          <>
+            {canEdit && (
+              <Button
+                icon={<EditOutlined />}
+                onClick={() => {
+                  navigate(`/products/${id}/edit`);
+                }}
+              >
+                Edit
+              </Button>
+            )}
+          </>
         }
       >
         <div className="grid grid-cols-1 gap-6">
