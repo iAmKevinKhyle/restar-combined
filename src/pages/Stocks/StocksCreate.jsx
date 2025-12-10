@@ -143,7 +143,6 @@ const StocksCreate = () => {
                                 form.setFieldValue(["items", field.name], {
                                   name: selectedProduct.productName,
                                   productId: selectedProduct._id,
-                                  barcode: selectedProduct.barcode,
                                   quantity: 1,
                                 });
 
@@ -181,21 +180,6 @@ const StocksCreate = () => {
                             {
                               required: true,
                               message: "Product ID is required",
-                            },
-                          ]}
-                          hidden
-                        >
-                          <Input disabled />
-                        </Form.Item>
-
-                        <Form.Item
-                          label="Barcode"
-                          name={[field.name, "barcode"]}
-                          style={{ marginBottom: 0 }}
-                          rules={[
-                            {
-                              required: true,
-                              message: "Product Barcode is required",
                             },
                           ]}
                         >

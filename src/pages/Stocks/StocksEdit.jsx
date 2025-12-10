@@ -181,6 +181,8 @@ const StocksEdit = () => {
         isExpirable: s.productId.isExpirable,
       }));
 
+      console.log(data);
+
       form.setFieldsValue({
         referenceNumber: data.stockIn.referenceNumber,
         status: data.stockIn.status,
@@ -271,7 +273,6 @@ const StocksEdit = () => {
                                               ...item,
                                               name: selectedProduct.productName,
                                               productId: selectedProduct._id,
-                                              barcode: selectedProduct.barcode,
                                               quantity: 1,
                                             }
                                           : item
@@ -312,21 +313,6 @@ const StocksEdit = () => {
                                 {
                                   required: true,
                                   message: "Product ID is required",
-                                },
-                              ]}
-                              hidden
-                            >
-                              <Input disabled />
-                            </Form.Item>
-
-                            <Form.Item
-                              label="Barcode"
-                              name={[field.name, "barcode"]}
-                              style={{ marginBottom: 0 }}
-                              rules={[
-                                {
-                                  required: true,
-                                  message: "Product Barcode is required",
                                 },
                               ]}
                             >
