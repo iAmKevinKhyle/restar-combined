@@ -6,7 +6,7 @@ import PageHeader from "./../../components/PageHeader";
 import PriceTable from "./PriceTable";
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
-import { EditOutlined } from "@ant-design/icons";
+import { EditOutlined, EyeOutlined } from "@ant-design/icons";
 import { updateCostPrice, updateSellingPrice } from "../../api/productHandler";
 import { useRefresh } from "./../../hooks/useRefresh";
 import { usePermission } from "./../../hooks/usePermission";
@@ -91,6 +91,15 @@ const ProductViewPage = () => {
                 Edit
               </Button>
             )}
+            <Button
+                icon={<EyeOutlined />}
+                type="dashed"
+                onClick={() => {
+                  navigate(`/stocks/inventory/${id}/view`);
+                }}
+              >
+                View Stock
+              </Button>
           </>
         }
       >
