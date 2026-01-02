@@ -3,7 +3,7 @@
 // 1 = inventory
 // 2 = pos
 
-const configType = 0; // Change this accordingly
+const configType = 2; // Change this accordingly
 
 const configList = [
   // COMBINED CONFIG
@@ -158,6 +158,10 @@ const configList = [
         list: true,
         view: true,
         update_price: true,
+      },
+      stocks: {
+        inventory: true,
+        view: true,
       },
       sales: {
         generate_report: true,
