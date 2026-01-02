@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 import { EditOutlined } from "@ant-design/icons";
 import UpdatePasswordModal from "./UserProfileChangePassword";
+import { useAuth } from "../../context/AuthContext";
 
 const UserProfile = () => {
   const user = JSON.parse(sessionStorage.getItem("userInfo"))
@@ -14,6 +15,7 @@ const UserProfile = () => {
   const { data, loading, error } = useFetch(getUser, { id });
   const [open, setOpen] = useState(false);
   const [modalLoading, setModalLoading] = useState(false);
+  const { isFirstTimeLogin  } = useAuth();
 
   const handleSubmit = async (values, resetForm) => {
     try {
@@ -39,12 +41,16 @@ const UserProfile = () => {
     }
   };
 
-
   useEffect(() => {
     if (data) {
       document.title = data ? `Profile - ${data.fullName}` : "My Profile";
 
       message.success("Profile loaded successfully");
+
+      // If first time login, open change password modal
+      if (isFirstTimeLogin) {
+        setOpen(true);
+      }
     }
   }, [data, message]);
 

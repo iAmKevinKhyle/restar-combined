@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const AuthRedirect = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isFirstTimeLogin  } = useAuth();
   const location = useLocation();
 
   const isLoginPage =
@@ -11,8 +11,8 @@ const AuthRedirect = () => {
     location.pathname.startsWith("/restar/login");
 
   // Only redirect if user is authenticated AND currently visiting a login page
-  if (isAuthenticated && isLoginPage) {
-    return <Navigate to="/dashboard" replace />;
+  if (isAuthenticated && isLoginPage && !isFirstTimeLogin) {
+    return <Navigate to="/dashboard" />;
   }
 
   return <Outlet />;

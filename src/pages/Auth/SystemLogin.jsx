@@ -9,7 +9,7 @@ import Logo from "../../components/Logo";
 import { useNavigate } from "react-router-dom";
 import ThemeButton from "../../components/ThemeButton";
 import { loginUser } from "../../api/loginHandler";
-import { useState } from "react";
+import { use, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 
 const { Title, Text } = Typography;
@@ -40,9 +40,22 @@ export default function SystemLogin({ toggleTheme, darkTheme }) {
       }
 
       // AuthProvider handles decoding + saving user
-      login(user.accessToken);
+      login(user.accessToken, {
+        isFirstTimeLogin: user.isFirstTimeLogin || false,
+      });
 
       message.success(`Welcome, ${user.fullName}!`);
+
+      if (user.isFirstTimeLogin) {
+        // if (true) {
+        // Redirect to change password page
+        console.log("First time login, redirecting to change password...");
+
+        navigate("/users/profile", { replace: true });
+        return;
+      }
+
+      // Redirect to dashboard
       navigate("/dashboard", { replace: true });
     } catch (error) {
       message.error(error.message || "Login failed");

@@ -7,6 +7,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null); // { id, username, role, fullName }
   const [token, setToken] = useState(null); // JWT token in memory
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isFirstTimeLogin, setIsFirstTimeLogin] = useState(false);
   const [loading, setLoading] = useState(true);
 
   // 🔐 Restore user info and token from sessionStorage on page load
@@ -31,7 +32,7 @@ export const AuthProvider = ({ children }) => {
    * Login Handler
    * Receives the JWT accessToken from backend
    */
-  const login = (accessToken) => {
+  const login = (accessToken, extra) => {
     try {
       const decoded = jwtDecode(accessToken);
 
@@ -49,6 +50,7 @@ export const AuthProvider = ({ children }) => {
       setToken(accessToken);
       setUser(userInfo);
       setIsAuthenticated(true);
+      setIsFirstTimeLogin(extra.isFirstTimeLogin ?? false);
     } catch (err) {
       console.error("Invalid token", err);
     }
@@ -71,6 +73,7 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         isAuthenticated,
+        isFirstTimeLogin,
         login,
         logout,
         loading
