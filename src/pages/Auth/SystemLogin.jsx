@@ -9,15 +9,16 @@ import Logo from "../../components/Logo";
 import { useNavigate } from "react-router-dom";
 import ThemeButton from "../../components/ThemeButton";
 import { loginUser } from "../../api/loginHandler";
-import { use, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { getDefaultPassword } from "../../api/usersHandler";
 
 const { Title, Text } = Typography;
 
 export default function SystemLogin({ toggleTheme, darkTheme }) {
   const navigate = useNavigate();
   const { message } = App.useApp();
-  const { login } = useAuth();
+  const { login, setIsDefaultPassword } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const {
@@ -28,9 +29,8 @@ export default function SystemLogin({ toggleTheme, darkTheme }) {
     setLoading(true);
 
     try {
-      // Backend returns: { accessToken, fullName, ... }
       const user = await loginUser(values);
-
+      
       // if (user?.role?.toLowerCase() === "cashier") {
       //   throw new Error("Invalid user role!");
       // }
@@ -39,25 +39,26 @@ export default function SystemLogin({ toggleTheme, darkTheme }) {
         throw new Error("Login Failed, This account has been deactivated!");
       }
 
-      // AuthProvider handles decoding + saving user
-      login(user.accessToken, {
-        isFirstTimeLogin: user.isFirstTimeLogin || false,
-      });
-
+      login(user.accessToken);
+      
       message.success(`Welcome, ${user.fullName}!`);
 
-      if (user.isFirstTimeLogin) {
-        // if (true) {
-        // Redirect to change password page
-        console.log("First time login, redirecting to change password...");
-
+      const defaultPassword = await getDefaultPassword();
+      
+      if (values.password === defaultPassword) {
+        message.warning(`Please change your default password, redirecting to change password...`, 5);
+        
+        setIsDefaultPassword(true);
         navigate("/users/profile", { replace: true });
         return;
       }
+      setIsDefaultPassword(false);
 
       // Redirect to dashboard
       navigate("/dashboard", { replace: true });
     } catch (error) {
+      console.error(error);
+      
       message.error(error.message || "Login failed");
     } finally {
       setLoading(false);

@@ -10,12 +10,12 @@ import { useAuth } from "../../context/AuthContext";
 
 const UserProfile = () => {
   const user = JSON.parse(sessionStorage.getItem("userInfo"))
-  const id = user.id;
+  const id = user?.id;
   const { message } = App.useApp();
   const { data, loading, error } = useFetch(getUser, { id });
   const [open, setOpen] = useState(false);
   const [modalLoading, setModalLoading] = useState(false);
-  const { isFirstTimeLogin  } = useAuth();
+  const { isDefaultPassword } = useAuth();
 
   const handleSubmit = async (values, resetForm) => {
     try {
@@ -47,12 +47,12 @@ const UserProfile = () => {
 
       message.success("Profile loaded successfully");
 
-      // If first time login, open change password modal
-      if (isFirstTimeLogin) {
+      // If password is default, open change password modal
+      if (isDefaultPassword) {
         setOpen(true);
       }
     }
-  }, [data, message]);
+  }, [data, message, isDefaultPassword]);
 
   if (loading) {
     return (
@@ -133,6 +133,7 @@ const UserProfile = () => {
         onClose={() => setOpen(false)}
         onSubmit={handleSubmit}
         loading={modalLoading}
+        isDefaultPassword={isDefaultPassword}
       />
     </div>
   );

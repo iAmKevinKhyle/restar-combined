@@ -1,6 +1,6 @@
 import { Modal, Form, Input, Button } from "antd";
 
-const UpdatePasswordModal = ({ open, onClose, onSubmit, loading }) => {
+const UpdatePasswordModal = ({ open, onClose, onSubmit, loading, isDefaultPassword }) => {
   const [form] = Form.useForm();
 
   const handleFinish = (values) => {
@@ -9,7 +9,7 @@ const UpdatePasswordModal = ({ open, onClose, onSubmit, loading }) => {
 
   return (
     <Modal
-      title="Update Password"
+      title={isDefaultPassword ? "Change Default Password" : "Change Password"}
       open={open}
       onCancel={() => {
         form.resetFields();
