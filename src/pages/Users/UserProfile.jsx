@@ -2,7 +2,7 @@ import { Card, Descriptions, Skeleton, Tag, App, Button, Empty } from "antd";
 import PageHeader from "../../components/PageHeader";
 import { useFetch } from "../../hooks/useFetch";
 import { getUser, updateUserPassword } from "../../api/usersHandler";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dayjs from "dayjs";
 import { EditOutlined } from "@ant-design/icons";
 import UpdatePasswordModal from "./UserProfileChangePassword";
@@ -16,6 +16,8 @@ const UserProfile = () => {
   const [open, setOpen] = useState(false);
   const [modalLoading, setModalLoading] = useState(false);
   const { isDefaultPassword } = useAuth();
+  const hasShownMessage = useRef(false);
+
 
   const handleSubmit = async (values, resetForm) => {
     try {
@@ -42,7 +44,7 @@ const UserProfile = () => {
   };
 
   useEffect(() => {
-    if (data) {
+    if (data && !hasShownMessage.current) {
       document.title = data ? `Profile - ${data.fullName}` : "My Profile";
 
       message.success("Profile loaded successfully");
@@ -51,6 +53,8 @@ const UserProfile = () => {
       if (isDefaultPassword) {
         setOpen(true);
       }
+
+      hasShownMessage.current = true;
     }
   }, [data, message, isDefaultPassword]);
 
