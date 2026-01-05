@@ -1,35 +1,32 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
-export default function useBarcodeScanner(onScan, delay = 50) {
-  const [buffer, setBuffer] = useState("");
+export default function useBarcodeScanner(onScan, minLength = 10) {
+  const bufferRef = useRef("");
 
   useEffect(() => {
-    let timeout;
-
     const handleKeyDown = (e) => {
-      // Ignore if user is typing inside an input or textarea
+      // Ignore typing in inputs
       if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
 
+      // Collect characters
       if (e.key.length === 1) {
-        setBuffer((prev) => prev + e.key);
-
-        clearTimeout(timeout);
-        timeout = setTimeout(() => {
-          if (buffer.length >= 4) {
-            onScan(buffer);
-          }
-          setBuffer("");
-        }, delay);
+        bufferRef.current += e.key;
+        return;
       }
 
-      // Many scanners end with ENTER
-      if (e.key === "Enter" && buffer.length >= 4) {
-        onScan(buffer);
-        setBuffer("");
+      // Scanner Enter
+      if (e.key === "Enter") {
+        const code = bufferRef.current;
+
+        if (code.length >= minLength) {
+          onScan(code);
+        }
+
+        bufferRef.current = ""; // reset buffer
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [buffer, onScan, delay]);
+  }, [onScan, minLength]);
 }

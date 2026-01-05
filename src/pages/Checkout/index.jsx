@@ -98,7 +98,7 @@ const CheckoutPage = () => {
   const onCancel = () => {
     setShowModal(false);
     clearCheckoutForm();
-  }
+  };
 
   // const onShare = () => {
   //   const url = "/restar/receipt/share";
@@ -141,6 +141,7 @@ const CheckoutPage = () => {
       const product = items.find((p) => p.barcode === barcodeValue);
       if (!product) {
         message.error(`Unknown barcode: ${barcodeValue}`);
+        
         playBeepError();
         return;
       }
@@ -150,13 +151,11 @@ const CheckoutPage = () => {
       const currentItems = form.getFieldValue("items") || [];
       const index = currentItems.findIndex((i) => i.productId === product._id);
 
-      if (index > -1) {
-        // If already exists, increment quantity
+      if (index !== -1) {
         currentItems[index].quantity += 1;
       } else {
-        // Add new item
         currentItems.push({
-          productId: product._id, // this drives the Select value
+          productId: product._id,
           name: product.productName,
           barcode: product.barcode,
           quantity: 1,
@@ -171,17 +170,17 @@ const CheckoutPage = () => {
 
       message.success(`Scanned: ${product.productName}`);
     },
-    [items, form, message, calculateOverallCost]
+    [items, form, message,calculateOverallCost]
   );
 
   const playBeepSuccess = () => {
-    const audio = new Audio("/sounds/beep-success.mp3");
-    audio.play();
+    // const audio = new Audio("/sounds/beep-success.mp3");
+    // audio.play();
   };
 
   const playBeepError = () => {
-    const audio = new Audio("/sounds/beep-error.mp3");
-    audio.play();
+    // const audio = new Audio("/sounds/beep-error.mp3");
+    // audio.play();
   };
 
   useBarcodeScanner((code) => {
@@ -189,47 +188,47 @@ const CheckoutPage = () => {
     handleBarcodeScanned(code);
   });
 
-  useEffect(() => {
-    let buffer = "";
-    let lastTime = Date.now();
+  // useEffect(() => {
+  //   let buffer = "";
+  //   let lastTime = Date.now();
 
-    const input = document.getElementById("barcodeInput");
-    if (input) input.focus();
+  //   const input = document.getElementById("barcodeInput");
+  //   if (input) input.focus();
 
-    const handleKeyPress = (e) => {
-      if (!scanEnabled) return;
-      const now = Date.now();
+  //   const handleKeyPress = (e) => {
+  //     if (!scanEnabled) return;
+  //     const now = Date.now();
 
-      // Speed detection to differentiate manual typing
-      if (now - lastTime > 50) {
-        buffer = ""; // reset if too slow
-      }
+  //     // Speed detection to differentiate manual typing
+  //     if (now - lastTime > 50) {
+  //       buffer = ""; // reset if too slow
+  //     }
 
-      lastTime = now;
+  //     lastTime = now;
 
-      if (e.key === "Enter") {
-        if (buffer.length > 0) {
-          handleBarcodeScanned(buffer.trim());
-        }
-        buffer = "";
-        return;
-      }
+  //     if (e.key === "Enter") {
+  //       if (buffer.length > 0) {
+  //         handleBarcodeScanned(buffer.trim());
+  //       }
+  //       buffer = "";
+  //       return;
+  //     }
 
-      // Accept only numbers and letters (most scanners)
-      if (/^[a-zA-Z0-9]$/.test(e.key)) {
-        buffer += e.key;
-      }
+  //     // Accept only numbers and letters (most scanners)
+  //     if (/^[a-zA-Z0-9]$/.test(e.key)) {
+  //       buffer += e.key;
+  //     }
 
-      // Always refocus hidden input
-      if (input) input.focus();
-    };
+  //     // Always refocus hidden input
+  //     if (input) input.focus();
+  //   };
 
-    document.addEventListener("keydown", handleKeyPress);
+  //   document.addEventListener("keydown", handleKeyPress);
 
-    return () => {
-      document.removeEventListener("keydown", handleKeyPress);
-    };
-  }, [scanEnabled, items, handleBarcodeScanned]);
+  //   return () => {
+  //     document.removeEventListener("keydown", handleKeyPress);
+  //   };
+  // }, [scanEnabled, items, handleBarcodeScanned]);
 
   useEffect(() => {
     setItems(products);
