@@ -32,6 +32,8 @@ const StocksInventoryView = () => {
   const { check } = usePermission();
   const canPullOut = check("stocks.pullout");
 
+  console.log(canPullOut);
+
   const handlePullOut = async (stockBatches) => {
     // console.log(stockBatches._id);
 

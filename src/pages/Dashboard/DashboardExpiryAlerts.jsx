@@ -4,7 +4,6 @@ import dayjs from "dayjs";
 
 const DashboardExpiryAlerts = ({ expiringProducts, expiredProducts }) => {
   const navigate = useNavigate();
-
   const columns = [
     {
       title: "Product",
@@ -16,7 +15,8 @@ const DashboardExpiryAlerts = ({ expiringProducts, expiredProducts }) => {
           <span
             className="cursor-pointer hover:underline"
             onClick={() => {
-                navigate(`/stocks/${record.stockInsId}/view`)
+                navigate(`/stocks/inventory/${record.productId}/view`);
+                // navigate(`/stocks/${record.stockInsId}/view`);
             }}
           >
             {text}

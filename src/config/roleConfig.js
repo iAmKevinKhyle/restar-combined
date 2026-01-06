@@ -3,7 +3,7 @@
 // 1 = inventory
 // 2 = pos
 
-const configType = 2; // Change this accordingly
+const configType = 0; // Change this accordingly
 
 const configList = [
   // COMBINED CONFIG
@@ -195,6 +195,8 @@ const configList = [
       },
     },
   },
+
+
 ];
 
 export const rolePermissions = configList[configType];
